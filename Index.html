@@ -1,0 +1,167 @@
+here<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadir Editz</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #0f0f0f;
+  color: white;
+}
+
+header {
+  background: linear-gradient(45deg, #ff0050, #000);
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.search-box {
+  margin: 15px;
+  text-align: center;
+}
+
+input {
+  padding: 10px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 20px;
+  border: none;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  background: #1c1c1c;
+  width: 280px;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  margin: 10px 0;
+}
+
+.card a {
+  display: inline-block;
+  background: #ff0050;
+  color: white;
+  padding: 10px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.category {
+  text-align: center;
+}
+
+button {
+  padding: 8px 15px;
+  margin: 5px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #ff0050;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+  background: #000;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  🔥 Kadir Editz - CapCut Templates 🔥
+</header>
+
+<div class="search-box">
+  <input type="text" id="search" placeholder="Search templates...">
+</div>
+
+<div class="category">
+  <button onclick="filterCategory('all')">All</button>
+  <button onclick="filterCategory('trending')">Trending</button>
+  <button onclick="filterCategory('viral')">Viral</button>
+</div>
+
+<div class="container" id="templates">
+
+  <div class="card trending">
+    <img src="https://via.placeholder.com/300" alt="">
+    <h3>Beat Sync Edit</h3>
+    <a href="YOUR_LINK" target="_blank">Use Template</a>
+  </div>
+
+  <div class="card viral">
+    <img src="https://via.placeholder.com/300" alt="">
+    <h3>Slow Motion Edit</h3>
+    <a href="YOUR_LINK" target="_blank">Use Template</a>
+  </div>
+
+  <div class="card trending">
+    <img src="https://via.placeholder.com/300" alt="">
+    <h3>Photo Dump Edit</h3>
+    <a href="YOUR_LINK" target="_blank">Use Template</a>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 Kadir Editz | All Rights Reserved
+</footer>
+
+<script>
+const searchInput = document.getElementById("search");
+searchInput.addEventListener("keyup", function() {
+  let filter = searchInput.value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(filter) ? "block" : "none";
+  });
+});
+
+function filterCategory(category) {
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    if (category === "all") {
+      card.style.display = "block";
+    } else {
+      card.style.display = card.classList.contains(category) ? "block" : "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
